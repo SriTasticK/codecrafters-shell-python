@@ -5,7 +5,7 @@ import subprocess
 
 def main():
     while True:
-        available_commands = ["exit", "echo", "type"]
+        available_commands = ["exit", "echo", "type", "pwd"]
         cmd = input("$ ")
         
         # Split command into parts first
