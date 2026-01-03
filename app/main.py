@@ -1,9 +1,10 @@
 import sys
-
+import os
+from pathlib import Path
 
 def main():
+    
     while True:
-        PATH = "/usr/bin:/usr/local/bin:"
         available_commands = ["exit", "echo", "type"]
         cmd = input("$ ")
         if cmd == "exit":
@@ -16,13 +17,16 @@ def main():
             args = cmd[5:]
             if args in available_commands:
                 print(f"{args} is a shell builtin")
-            if args in PATH:
-                print(f"{args} is {PATH}")
+            elif args not in available_commands:
+                path = os.environ.get("PATH", "")
+                directories = path.split(":")
+                for directory in directories:
+                    filepath = os.path.join(directory, args)
+                    if os.path.isfile(filepath) and os.access(filepath, os.X_OK):
+                        print(f"{args} is {filepath}")
             else:
                 print(f"{args}: not found")
-
-
-
+             
         else:
             print(f"{cmd}: command not found")
 
