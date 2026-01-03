@@ -25,7 +25,11 @@ def main():
         elif command == "echo":
             print(' '.join(args))
             continue
-        
+
+        # Handle pwd command
+        elif command == "pwd":
+            print(os.getcwd())
+            continue
         # Handle type command
         elif command == "type":
             if not args:
