@@ -60,8 +60,9 @@ def main():
             for directory in directories:
                 filepath = os.path.join(directory, command)
                 if os.path.isfile(filepath) and os.access(filepath, os.X_OK):
-                    # Execute the program with all arguments
-                    subprocess.run([filepath] + args)
+                    # Execute with command name as argv[0], not the full path
+                    # We run the filepath but pass command as the first argument
+                    result = subprocess.run([command] + args, executable=filepath)
                     found = True
                     break
             
