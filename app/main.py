@@ -30,6 +30,20 @@ def main():
         elif command == "pwd":
             print(os.getcwd())
             continue
+
+        # Handle cd command with absolute paths
+        elif command == "cd":
+            if not args:
+                print("cd: missing arguments")
+                continue
+
+            path = args[0]
+            if os.path.isdir(path):
+                os.chdir(path)
+            else:
+                print(f"cd: {path}: No such file or directory")
+            continue
+
         # Handle type command
         elif command == "type":
             if not args:
