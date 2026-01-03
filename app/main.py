@@ -2,7 +2,7 @@ import sys
 
 
 def main():
-    cmd = input("Please Enter a command to execute: ")
+    cmd = input("$ ")
     available_commands = []
     if cmd not in available_commands:
         print(f"{cmd}: command not found")
