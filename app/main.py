@@ -17,7 +17,6 @@ def main():
             args = cmd[5:]
             if args in available_commands:
                 print(f"{args} is a shell builtin")
-                break
             if args not in available_commands:
                 path = os.environ.get("PATH", "")
                 directories = path.split(":")
