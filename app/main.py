@@ -1,35 +1,72 @@
 import sys
 import os
 from pathlib import Path
+import subprocess
 
 def main():
-    
     while True:
         available_commands = ["exit", "echo", "type"]
         cmd = input("$ ")
-        if cmd == "exit":
-            break
-        if cmd[0:4] == "echo":
-            args = cmd[5:]
-            print(f"{args}")
+        
+        # Split command into parts first
+        parts = cmd.split()
+        
+        if not parts:
             continue
-        if cmd[0:4] == "type":
-            args = cmd[5:]
-            if args in available_commands:
-                print(f"{args} is a shell builtin")
-            if args not in available_commands:
+        
+        command = parts[0]
+        args = parts[1:] if len(parts) > 1 else []
+        
+        # Handle exit command
+        if command == "exit":
+            break
+        
+        # Handle echo command
+        elif command == "echo":
+            print(' '.join(args))
+            continue
+        
+        # Handle type command
+        elif command == "type":
+            if not args:
+                print("type: missing argument")
+                continue
+            
+            target = args[0]
+            
+            if target in available_commands:
+                print(f"{target} is a shell builtin")
+            else:
                 path = os.environ.get("PATH", "")
                 directories = path.split(":")
+                found = False
                 for directory in directories:
-                    filepath = os.path.join(directory, args)
+                    filepath = os.path.join(directory, target)
                     if os.path.isfile(filepath) and os.access(filepath, os.X_OK):
-                        print(f"{args} is {filepath}")
+                        print(f"{target} is {filepath}")
+                        found = True
                         break
-                else:
-                    print(f"{args}: not found")
-                    continue 
+                
+                if not found:
+                    print(f"{target}: not found")
+            continue
+        
+        # Handle external programs
         else:
-            print(f"{cmd}: command not found")
+            path = os.environ.get("PATH", "")
+            directories = path.split(":")
+            found = False
+            
+            for directory in directories:
+                filepath = os.path.join(directory, command)
+                if os.path.isfile(filepath) and os.access(filepath, os.X_OK):
+                    # Execute the program with all arguments
+                    subprocess.run([filepath] + args)
+                    found = True
+                    break
+            
+            if not found:
+                print(f"{command}: command not found")
 
 if __name__ == "__main__":
     main()
