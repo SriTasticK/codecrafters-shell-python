@@ -4,11 +4,13 @@ import sys
 def main():
     while True:
         cmd = input("$ ")
-        available_commands = ["exit"]
-        if cmd not in available_commands:
-            print(f"{cmd}: command not found")
-        else:
+        if cmd == "exit":
             break
+        if cmd[0:4] == "echo":
+            args = cmd[5:]
+            print(f"{args}")
+        else:
+            print(f"{cmd}: command not found")
 
 if __name__ == "__main__":
     main()
