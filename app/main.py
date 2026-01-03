@@ -3,12 +3,21 @@ import sys
 
 def main():
     while True:
+        available_commands = ["exit", "echo", "type"]
         cmd = input("$ ")
         if cmd == "exit":
             break
         if cmd[0:4] == "echo":
             args = cmd[5:]
             print(f"{args}")
+            continue
+        if cmd[0:4] == "type":
+            args = cmd[5:]
+            if args in available_commands:
+                print(f"{args} is a shell builtin")
+            else:
+                print(f"{args}: not found")
+
         else:
             print(f"{cmd}: command not found")
 
