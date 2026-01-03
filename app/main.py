@@ -34,10 +34,13 @@ def main():
         # Handle cd command with absolute paths
         elif command == "cd":
             if not args:
-                print("cd: missing arguments")
+                home = os.environ.get("HOME")
+                os.chdir(home)
                 continue
 
             path = args[0]
+            if path.startswith("~"):
+                path = os.environ.get("HOME")
             if os.path.isdir(path):
                 os.chdir(path)
             else:
