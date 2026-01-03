@@ -28,7 +28,7 @@ def main():
                         break
                 else:
                     print(f"{args}: not found")
-                    break
+                    continue 
         else:
             print(f"{cmd}: command not found")
 
