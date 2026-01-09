@@ -2,6 +2,7 @@ import sys
 import os
 from pathlib import Path
 import subprocess
+import shlex
 
 def main():
     while True:
@@ -9,7 +10,11 @@ def main():
         cmd = input("$ ")
         
         # Split command into parts first
-        parts = cmd.split()
+        try:
+            parts = shlex.split(cmd, posix = True)
+        except ValueError as e:
+            print(f"shell: {e}")
+            continue
         
         if not parts:
             continue
